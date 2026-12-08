@@ -1,4 +1,5 @@
 from people import search_student
+from sample_data import save_data
 
 
 class RegistrationSystem:
@@ -55,6 +56,7 @@ class RegistrationSystem:
             course.add_student(student.student_id)
 
             student.enrolled_courses.append(course.code)
+            save_data(self.catalog)
 
             print("Student enrolled successfully.")
 
@@ -81,6 +83,7 @@ class RegistrationSystem:
 
             student.enrolled_courses.remove(course.code)
             course.remove_student(student.student_id)
+            save_data(self.catalog)
 
             print("Course dropped successfully.")
 
