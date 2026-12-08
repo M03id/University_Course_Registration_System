@@ -31,7 +31,10 @@ def student_dashboard(student, catalog, system):
                 system.show_schedule(student)
             elif choice == '3':
                 completed = system.completed_courses(student)
-                for course in catalog.get_available_courses(completed):
+                available = [c for c in catalog.get_available_courses(completed) if c.code not in student.enrolled_courses]
+                if not available:
+                    print("No available courses.")
+                for course in available:
                     print(f"   {course.code} - {course.title} ({course.available_seats()} seats)")
             elif choice == '4':
                 show_course_menu(catalog)
